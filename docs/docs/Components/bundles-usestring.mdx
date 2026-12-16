@@ -1,0 +1,68 @@
+---
+title: String
+slug: /bundles-usestring
+---
+
+import Icon from "@site/src/components/icon";
+import PartialParams from '@site/docs/_partial-hidden-params.mdx';
+import PartialLfxBundlesInstall from '@site/docs/_partial-bundle-lfx-bundles-install.mdx';
+
+<PartialLfxBundlesInstall />
+
+<Icon name="Blocks" aria-hidden="true" /> [**Bundles**](/components-bundle-components) contain custom components that support specific third-party integrations with Langflow.
+
+This page describes the components that are available in the **String** bundle.
+
+[String Web Access](https://usestring.ai) is a web search and page fetch API for AI agents.
+
+Both components need a String API key.
+Create a key in the [String portal](https://portal.usestring.ai), and then enter it in the **String API Key** field, or store it in a [global variable](/configuration-global-variables).
+String bills each search and fetch. For prices, see [String pricing](https://usestring.ai/docs/get-started/pricing).
+
+For more information, see the [String documentation](https://usestring.ai/docs).
+
+## String Search
+
+This component searches the web with String and returns the results as a [`Table`](/data-types#table), with one row per result.
+Each row has the result's `position`, `title`, `url`, and `snippet`, and any other fields the engine returns, such as `displayUrl` and `source`.
+
+When the component is used as a [tool](/agents-tools), the agent sets the search query, and the other parameters keep the values set in the component.
+
+To read a result, pass its `url` to the **String Fetch** component.
+
+### String Search parameters
+
+<PartialParams />
+
+| Name | Type | Description |
+|------|------|-------------|
+| String API Key (`api_key`) | SecretString | Input parameter. Your String API key. |
+| Search Query (`query`) | String | Input parameter. The query to search the web for. Search operators such as `site:` and quoted phrases work. |
+| Engine (`engine`) | String | Input parameter. The search engine to query: `google`, `brave`, or `duckduckgo`. Default: `google`. |
+| Max Results (`max_results`) | Integer | Input parameter. The number of results to return, from 1 to 300. Google returns about 10 results per page, and each page is billed as one search. Default: `10`. |
+| Country (`country`) | String | Input parameter. Search as if from this country, as a two-letter code such as `US` or `GB`. Default: `US`. |
+| Language (`language`) | String | Input parameter. The language of the results, as a language code such as `en` or `pt-BR`. |
+| Date Range (`date_range`) | String | Input parameter. Only return pages published within the past `hour`, `day`, `week`, `month`, or `year`. Applies to Google only. Default: `any`. |
+| Timeout (seconds) (`timeout`) | Float | Input parameter. How long to wait for String to answer. Default: `120`. |
+
+## String Fetch
+
+This component fetches one web page with String and returns its content as markdown.
+String renders JavaScript when a page needs it.
+
+It outputs a [`Data`](/data-types#json) object with the page's `url`, its `status_code`, and its markdown as `text`.
+The `status_code` is the HTTP status that the page returned, so a page that returns `404` still comes back with its content.
+
+When the component is used as a [tool](/agents-tools), the agent sets the URL.
+
+String loads the page on its own servers, so Langflow only sends the URL to `request.usestring.ai` and never connects to the page itself.
+
+### String Fetch parameters
+
+| Name | Type | Description |
+|------|------|-------------|
+| String API Key (`api_key`) | SecretString | Input parameter. Your String API key. |
+| URL (`url`) | String | Input parameter. The `http://` or `https://` URL of the page to fetch. |
+| Main Content Only (`main_content_only`) | Boolean | Input parameter. Remove navigation, sidebars, and footers, and keep the page's main content. Default: `false`. |
+| Country (`country_code`) | String | Input parameter. Load the page from this country, as a two-letter code such as `US` or `GB`. |
+| Timeout (seconds) (`timeout`) | Float | Input parameter. How long to wait for String to answer. Default: `120`. |

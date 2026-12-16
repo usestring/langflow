@@ -1,6 +1,6 @@
 [project]
 name = "lfx-bundles"
-version = "1.4.4"
+version = "1.4.5"
 description = "Langflow's long-tail provider bundles as a single manifest-less metapackage (the langchain-community model)."
 readme = "README.md"
 requires-python = ">=3.10,<3.16"
@@ -103,6 +103,7 @@ tavily = []
 twelvelabs = ["twelvelabs>=0.4.7,<1.0.0"]
 unstructured = ["langchain-unstructured~=1.0.0"]
 upstash = ["upstash-vector==0.6.0", "langchain-community>=0.4.1,<1.0.0"]
+usestring = []
 vectara = ["langchain-community>=0.4.1,<1.0.0"]
 vertexai = ["langchain-google-vertexai>=3.2.0"]
 vlmrun = ["vlmrun[all]>=0.2.0"]
@@ -179,6 +180,7 @@ all = [
     "lfx-bundles[twelvelabs]",
     "lfx-bundles[unstructured]",
     "lfx-bundles[upstash]",
+    "lfx-bundles[usestring]",
     "lfx-bundles[vectara]",
     "lfx-bundles[vertexai]",
     "lfx-bundles[vlmrun]",
@@ -254,6 +256,7 @@ all-no-torch = [
     "lfx-bundles[twelvelabs]",
     "lfx-bundles[unstructured]",
     "lfx-bundles[upstash]",
+    "lfx-bundles[usestring]",
     "lfx-bundles[vectara]",
     "lfx-bundles[vertexai]",
     "lfx-bundles[vlmrun]",
